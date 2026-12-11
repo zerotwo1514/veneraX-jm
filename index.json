@@ -1,0 +1,20 @@
+[
+  {
+    "name": "禁漫天堂",
+    "filename": "jm.js",
+    "version": "1.4.0",
+    "description": "经典版禁漫天堂源，key 为 jm。"
+  },
+  {
+    "name": "禁漫天堂X",
+    "filename": "jmcomic.js",
+    "version": "2.1.0",
+    "description": "增强版禁漫天堂源，key 为 jmx，支持更多功能。"
+  },
+  {
+    "name": "禁漫天堂 (Recode)",
+    "filename": "recode-jm.js",
+    "version": "1.9.4",
+    "description": "重构版禁漫天堂源，key 同样为 jm。"
+  }
+]
