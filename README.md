@@ -1,6 +1,6 @@
 # veneraX-jm 漫画源索引
 
-本仓库为 Venera 漫画阅读器提供「禁漫天堂」系列漫画源的索引文件 `index.json`，当前收录 2 个源，用于源的导入与版本检查。
+本仓库为 Venera 漫画阅读器提供漫画源索引文件 `index.json`，当前收录 3 个源（禁漫天堂经典版、禁漫天堂X 增强版、拷贝漫画），用于源的导入与版本检查。
 
 仓库地址：<https://github.com/zerotwo1514/veneraX-jm>
 
@@ -37,20 +37,21 @@ https://cdn.jsdelivr.net/gh/zerotwo1514/veneraX-jm@main/index.json
 
 已安装的源可在「漫画源」页检查更新。Venera 会从当前仓库索引按 `key` 比较版本，发现新版后按索引条目的 `url` 下载脚本。
 
-两个源对 App 版本的要求不同：经典版要求 Venera `1.5.0` 及以上，增强版要求 `1.6.0` 及以上。若增强版导入后无法加载，请先升级 Venera。
+各源对 App 版本的要求不同：经典版要求 Venera `1.5.0` 及以上，增强版与拷贝漫画要求 `1.6.0` 及以上。若导入后无法加载，请先升级 Venera。
 
 ## 收录的源
 
-本仓库的 2 个源都指向「禁漫天堂」，`key` 不同，因此可以在 Venera 中同时存在、互不覆盖。
+本仓库的 3 个源 `key` 各不相同，因此可以在 Venera 中同时存在、互不覆盖。其中两个为「禁漫天堂」系列，一个为「拷贝漫画」。
 
 | 名称 | key | 版本 | 脚本来源 | 说明 |
 | --- | --- | --- | --- | --- |
 | 禁漫天堂 (经典版) | `jm` | v1.4.0 | 本仓库 `jm.js` | 脚本存放在本仓库根目录，更新随本仓库提交；要求 Venera `minAppVersion` 1.5.0 |
 | 禁漫天堂X (增强版) | `jmx` | v2.1.0 | [137syh.github.io/venera-syh/jmcomic.js](https://137syh.github.io/venera-syh/jmcomic.js) | 直接引用第三方托管的增强版脚本，导入或更新时取上游最新版，仓库内有 2.1.0 存档；要求 Venera `minAppVersion` 1.6.0 |
+| 拷贝漫画 | `copy_manga` | v1.7.2 | 本仓库 `copy_manga.js` | 来自上游仓库 `handahao666-boop/venera_comic_source`，仓库内保存完整脚本；要求 Venera `minAppVersion` 1.6.0 |
 
-两个脚本内置的漫画站客户端版本不同：经典版对应 JM 客户端 `2.0.16`，增强版对应 `2.1.7`。增强版由上游作者持续维护，功能与站点适配会更及时；经典版由本仓库自行控制版本。
+两个禁漫脚本内置的漫画站客户端版本不同：经典版对应 JM 客户端 `2.0.16`，增强版对应 `2.1.7`。增强版由上游作者持续维护，功能与站点适配会更及时；经典版由本仓库自行控制版本。
 
-### 两个源对照
+### 禁漫源对照
 
 | 项目 | 经典版 (`jm`) | 增强版 (`jmx`) |
 | --- | --- | --- |
@@ -59,6 +60,22 @@ https://cdn.jsdelivr.net/gh/zerotwo1514/veneraX-jm@main/index.json
 | 账号登录 | 支持账号密码登录 | 支持账号密码登录 |
 | 每日签到 | 支持签到任务（设置开关控制） | 支持签到任务，连接失败自动重试并提示结果 |
 | 站点域名 | 内置备用域名列表，可在源设置中切换 | 内置多渠道分流与回退 |
+
+### 拷贝漫画说明
+
+拷贝漫画源取自 `handahao666-boop/venera_comic_source` 仓库的 v1.7.2，已随本仓库收录。已核对的能力与设置：
+
+- 支持账号密码登录，可设置收藏排序规则
+- 首页排行与分类浏览，含轻小说分类
+- 搜索支持网页 API 与 App API 切换（源设置 `search_api`）
+- 评论与吐槽互动
+- 内置风控应对设置：设备指纹可自动重置（支持按章节自动重置）、虚拟 IP 开关、区域与图片质量切换、API 域名切换
+
+脚本内部的 `url` 字段仍指向原仓库 `handahao666-boop/venera_comic_source@main/copy_manga.js`。若希望「检查更新」从本仓库获取，可在 Venera 的漫画源编辑页把脚本的 `url` 改为本仓库直链：
+
+```
+https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/copy_manga.js
+```
 
 ### 增强版的版本说明
 
@@ -89,6 +106,13 @@ https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/jmcomic.js
     "key": "jmx",
     "version": "2.1.0",
     "description": "直接引用原作者托管的增强版脚本，自动保持最新。"
+  },
+  {
+    "name": "拷贝漫画",
+    "url": "https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/copy_manga.js",
+    "key": "copy_manga",
+    "version": "1.7.2",
+    "description": "拷贝漫画源，来自 handahao666-boop/venera_comic_source。"
   }
 ]
 ```
@@ -109,6 +133,7 @@ https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/jmcomic.js
 | `index.json` | 源索引，Venera 从该地址读取源列表 |
 | `jm.js` | 经典版脚本（v1.4.0），由 `index.json` 第一条引用 |
 | `jmcomic.js` | 增强版脚本存档（v2.1.0），`index.json` 第二条未引用，实际使用上游最新版 |
+| `copy_manga.js` | 拷贝漫画脚本（v1.7.2），由 `index.json` 第三条引用 |
 
 ## 维护说明
 
@@ -120,10 +145,11 @@ https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/jmcomic.js
 
 ### 关于更新地址
 
-经典版 `jm.js` 内部的 `url` 字段目前仍指向官方仓库 `venera-app/venera-configs@main/jm.js`。若希望「检查更新」始终从本仓库获取，可在 Venera 的漫画源编辑页把脚本的 `url` 改为本仓库直链：
+经典版 `jm.js` 内部的 `url` 字段目前仍指向官方仓库 `venera-app/venera-configs@main/jm.js`，拷贝漫画 `copy_manga.js` 内部的 `url` 字段仍指向原仓库 `handahao666-boop/venera_comic_source@main/copy_manga.js`。若希望「检查更新」始终从本仓库获取，可在 Venera 的漫画源编辑页把脚本的 `url` 改为对应直链：
 
 ```
 https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/jm.js
+https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/copy_manga.js
 ```
 
 改完重新加载源后再执行一次检查更新即可。
@@ -132,7 +158,8 @@ https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/jm.js
 
 | 日期 | 变更 |
 | --- | --- |
-| 2026-12-11 | 建立仓库索引，收录禁漫天堂经典版 `jm.js` v1.4.0 与禁漫天堂X 增强版 `jmx` v2.1.0，共 2 个源；补充 README、免责声明与使用说明 |
+| 2026-12-11 | 新增拷贝漫画 `copy_manga.js` v1.7.2，来源为 `handahao666-boop/venera_comic_source`，源总数由 2 增至 3；同步 `index.json`、源清单与 README |
+| 2026-12-11 | 建立仓库索引，初始收录禁漫天堂经典版 `jm.js` v1.4.0 与禁漫天堂X 增强版 `jmx` v2.1.0，共 2 个源；补充 README、免责声明与使用说明 |
 
 ## 参考资料
 
