@@ -12,5 +12,12 @@
     "key": "jmx",
     "version": "2.1.0",
     "description": "直接引用原作者托管的增强版脚本，自动保持最新。"
+  },
+  {
+    "name": "拷贝漫画",
+    "url": "https://raw.githubusercontent.com/zerotwo1514/veneraX-jm/main/copy_manga.js",
+    "key": "copy_manga",
+    "version": "1.7.2",
+    "description": "拷贝漫画源，来自 handahao666-boop/venera_comic_source。"
   }
 ]
